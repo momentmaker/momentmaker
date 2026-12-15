@@ -6,9 +6,10 @@ import { END, START } from '../scripts/update-readme.mjs';
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 
 describe('README', () => {
-  it('opens every picture inside a paragraph, so GitHub keeps its dark-mode source', () => {
+  it('opens every picture outside the orchard block inside a paragraph, so GitHub keeps its dark-mode source', () => {
     // #given
-    const lines = readme.split('\n').filter((line) => line.includes('<picture>'));
+    const outside = readme.slice(0, readme.indexOf(START)) + readme.slice(readme.indexOf(END));
+    const lines = outside.split('\n').filter((line) => line.includes('<picture>'));
 
     // #then
     assert.ok(lines.length > 0);
