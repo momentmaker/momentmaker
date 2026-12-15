@@ -4,8 +4,10 @@ import { pathToFileURL } from 'node:url';
 export const BLOCK_URL = 'https://orchurate.com/profile/block.md';
 export const START = '<!-- orchard:start -->';
 export const END = '<!-- orchard:end -->';
-export const MAX_BYTES = 8 * 1024;
+export const MAX_BYTES = 32 * 1024;
 const ALLOWED = 'https://orchurate.com/';
+const WEEKLY_LINE = '**This week in the orchard:**';
+const TAGS = new Set(['table', 'tr', 'td', 'a', 'picture', 'source', 'img']);
 const TIMEOUT_MS = 20_000;
 
 export function validateBlock(block) {
@@ -21,6 +23,13 @@ export function validateBlock(block) {
   for (const m of block.matchAll(/\]\(([^)]*)\)/g)) {
     if (!m[1].startsWith(ALLOWED)) throw new Error(`markdown link points outside orchurate.com: ${m[1]}`);
   }
+  if (!block.startsWith(WEEKLY_LINE)) throw new Error('block does not start with the weekly line');
+  if (block.split('<table>').length !== 2 || block.split('</table>').length !== 2) throw new Error('block must hold exactly one table');
+  for (const m of block.matchAll(/<\/?([a-z][a-z0-9-]*)/gi)) {
+    if (!TAGS.has(m[1].toLowerCase())) throw new Error(`block contains a <${m[1]}> tag`);
+  }
+  if (/^\s*\[[^\]]+\]:/m.test(block)) throw new Error('block contains a reference link definition');
+  if (/https?:\/\/|www\./i.test(block.replace(/\b(?:href|src|srcset)\s*=\s*"[^"]*"/gi, ''))) throw new Error('block contains a bare URL');
   return block;
 }
 

@@ -61,6 +61,39 @@ describe('validateBlock', () => {
   });
 });
 
+describe('validateBlock: shape', () => {
+  it('rejects a reference-style link to another site', () => {
+    // #then
+    assert.throws(() => validateBlock(`${BLOCK}\n[x][r]\n\n[r]: https://evil.example/\n`), /reference link|bare URL/);
+  });
+
+  it('rejects a bare URL and an autolink', () => {
+    // #then
+    assert.throws(() => validateBlock(`${BLOCK}\nsee https://evil.example/x\n`), /bare URL/);
+    assert.throws(() => validateBlock(`${BLOCK}\n<https://evil.example/>\n`), /tag|bare URL/);
+  });
+
+  it('rejects a plain HTML page served in place of the block', () => {
+    // #then
+    assert.throws(() => validateBlock('<!DOCTYPE html><html><body><h1>Site not found</h1></body></html>'), /weekly line/);
+  });
+
+  it('rejects tags outside the tile grid and a block without exactly one table', () => {
+    // #then
+    assert.throws(() => validateBlock(`${BLOCK}<h1>hi</h1>`), /<h1> tag/);
+    assert.throws(() => validateBlock('**This week in the orchard:** a quiet week.\n'), /exactly one table/);
+  });
+
+  it('accepts a large orchard of sixty tiles', () => {
+    // #given
+    const cell = '<td><a href="https://orchurate.com/p/some-project-name/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://orchurate.com/profile/tree-some-project-name-night.svg"><img alt="some-project-name: a fairly long tagline about what it does" src="https://orchurate.com/profile/tree-some-project-name-day.svg" width="400"></picture></a></td>';
+    const rows = Array.from({ length: 30 }, () => `<tr>${cell}${cell}</tr>`).join('\n');
+
+    // #then
+    assert.doesNotThrow(() => validateBlock(`**This week in the orchard:** a quiet week.\n\n<table>\n${rows}\n</table>\n`));
+  });
+});
+
 describe('updateReadme', () => {
   it('writes the README when the block changed and leaves it alone when not', async () => {
     // #given
