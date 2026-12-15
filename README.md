@@ -1,7 +1,7 @@
-<a href="https://orchurate.com"><picture>
+<p align="center"><a href="https://orchurate.com"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://orchurate.com/profile/banner-night.svg">
   <img alt="An orchard of glyph trees grown from the code of momentmaker's projects" src="https://orchurate.com/profile/banner-day.svg" width="100%">
-</picture></a>
+</picture></a></p>
 
 <p align="center"><em>know within, do without</em></p>
 
