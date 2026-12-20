@@ -7,7 +7,7 @@
 
 <!-- orchard:start -->
 
-**This week in the orchard:** ehlo grew 50,451 lines · pilgrim-landing grew 27,666 lines · pancakemaker grew 15,547 lines
+**This week in the orchard:** ehlo grew 34,717 lines · pilgrim-landing grew 27,358 lines · pancakemaker grew 15,547 lines
 
 <table>
 <tr><td><a href="https://orchurate.com/p/pancakemaker/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://orchurate.com/profile/tree-pancakemaker-night.svg"><img alt="pancakemaker: An offline-first expense tracker; your data stays on your device." src="https://orchurate.com/profile/tree-pancakemaker-day.svg" width="400"></picture></a></td><td><a href="https://orchurate.com/p/pilgrim-landing/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://orchurate.com/profile/tree-pilgrim-landing-night.svg"><img alt="pilgrim-landing: A walk through Pilgrim: seasonal colors, moon phases and ambient soundscapes." src="https://orchurate.com/profile/tree-pilgrim-landing-day.svg" width="400"></picture></a></td></tr>
