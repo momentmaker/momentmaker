@@ -7,7 +7,7 @@
 
 <!-- orchard:start -->
 
-**This week in the orchard:** ypuf sprouted · yuhd grew 92,413 lines · pancakemaker grew 82,594 lines
+**This week in the orchard:** ypuf sprouted · yuhd grew 102,107 lines · pancakemaker grew 82,594 lines
 
 <table>
 <tr><td><a href="https://orchurate.com/p/pilgrim-ios/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://orchurate.com/profile/tree-pilgrim-ios-night.svg"><img alt="pilgrim-ios: Pilgrim for iPhone: intentional walks with on-device voice notes and meditation." src="https://orchurate.com/profile/tree-pilgrim-ios-day.svg" width="400"></picture></a></td><td><a href="https://orchurate.com/p/pancakemaker/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://orchurate.com/profile/tree-pancakemaker-night.svg"><img alt="pancakemaker: An offline-first expense tracker; your data stays on your device." src="https://orchurate.com/profile/tree-pancakemaker-day.svg" width="400"></picture></a></td></tr>
